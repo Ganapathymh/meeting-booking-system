@@ -1,0 +1,9 @@
+employee_id,name,email,available_dates
+EMP001,Alice,employee3@example.com,"13,14,15,16"
+EMP002,Bob,employee7@example.com,"13,14,15,16,17"
+EMP003,Carol,employee1@example.com,"13,14,15,16"
+EMP004,David,employee8@example.com,"13,14,15,16,17"
+EMP005,Emma,employee6@example.com,"13,14,15,16,17"
+EMP006,Frank,employee5@example.com,"13,14,15,16"
+EMP007,Grace,employee4@example.com,"13,14,15,16,17"
+EMP008,Henry,employee2@example.com,"13,14,15,16"

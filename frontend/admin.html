@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal — Arrow Pipes Exhibition 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --brand: #0C1B2A;
+            --accent: #0069FF;
+            --accent-hover: #0055d4;
+            --accent-subtle: #EBF2FF;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-tertiary: #94a3b8;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --bg: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-muted: #f1f5f9;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --error: #ef4444;
+            --error-bg: #fef2f2;
+            --warning: #f59e0b;
+            --warning-bg: #fffbeb;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Instrument Serif', Georgia, serif;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* ─── Login Screen ─── */
+        .login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-screen.hidden { display: none; }
+
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .login-logo {
+            height: 48px;
+            margin-bottom: 24px;
+        }
+
+        .login-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-family: var(--font);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            transition: border-color 0.15s;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,105,255,0.1);
+        }
+
+        .login-error {
+            color: var(--error);
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .login-error.active { display: block; }
+
+        /* ─── Top Bar ─── */
+        .topbar {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar-logo { height: 36px; }
+
+        .topbar-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+        }
+
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .topbar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--warning-bg);
+            color: var(--warning);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ─── Buttons ─── */
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 500;
+            font-size: 13px;
+            font-family: var(--font);
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-danger { background: var(--error); color: #fff; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-outline { background: var(--bg); border: 1px solid var(--border); color: var(--text-primary); }
+        .btn-outline:hover { background: var(--bg-muted); }
+        .btn-ghost { background: none; border: none; color: var(--text-secondary); padding: 8px; }
+        .btn-ghost:hover { color: var(--text-primary); background: var(--bg-muted); }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .btn-full { width: 100%; justify-content: center; padding: 12px; font-size: 14px; }
+
+        /* ─── Container ─── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 20px 64px;
+        }
+
+        /* ─── Stats Row ─── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-value.green { color: var(--success); }
+        .stat-value.red { color: var(--error); }
+        .stat-value.blue { color: var(--accent); }
+
+        /* ─── Toolbar ─── */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: var(--font);
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .date-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,105,255,0.1);
+        }
+
+        .toolbar-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ─── Booking List ─── */
+        .booking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .booking-row {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            display: grid;
+            grid-template-columns: 100px 1fr 120px 80px;
+            align-items: center;
+            gap: 16px;
+            transition: border-color 0.15s;
+        }
+
+        .booking-row:hover { border-color: var(--border-hover); }
+
+        .booking-row.cancelled { opacity: 0.5; }
+        .booking-row.blocked { background: var(--bg-muted); }
+
+        .row-time {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .row-duration {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .row-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .row-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-confirmed { background: var(--success-bg); color: var(--success); }
+        .badge-cancelled { background: var(--error-bg); color: var(--error); }
+        .badge-blocked { background: var(--bg-muted); color: var(--text-tertiary); }
+
+        .row-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* ─── Empty State ─── */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-tertiary);
+        }
+
+        .empty-state svg {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 12px;
+            color: var(--border);
+        }
+
+        .empty-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .empty-desc {
+            font-size: 13px;
+        }
+
+        /* ─── Modal ─── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--bg);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            animation: modal-in 0.2s ease-out;
+        }
+
+        @keyframes modal-in {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-family: var(--font);
+            color: var(--text-primary);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,105,255,0.1);
+        }
+
+        .form-select {
+            appearance: none;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-family: var(--font);
+            color: var(--text-primary);
+            background: var(--bg) url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,105,255,0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .modal-actions .btn { flex: 1; justify-content: center; padding: 10px; }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+
+            .booking-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .row-actions { justify-content: flex-start; }
+            .topbar-title { display: none; }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar-left { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-card">
+            <img src="data:image/png;base64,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" alt="Arrow Pipes" class="login-logo">
+            <h1 class="login-title">Staff Portal</h1>
+            <p class="login-subtitle">Enter the admin passcode to manage exhibition bookings.</p>
+            <p class="login-error" id="login-error">Incorrect passcode. Please try again.</p>
+            <input type="password" id="admin-pass" class="login-input" placeholder="••••••••" 
+                   onkeydown="if(event.key==='Enter')login()">
+            <button class="btn btn-primary btn-full" onclick="login()">Enter Dashboard</button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display:none;">
+        <div class="topbar">
+            <div class="topbar-left">
+                <img src="data:image/png;base64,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" alt="Arrow Pipes" class="topbar-logo">
+                <div class="topbar-divider"></div>
+                <span class="topbar-title">Staff Portal</span>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-badge">🔒 Admin</span>
+                <button class="btn btn-primary btn-sm" onclick="openBlockModal()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Block Slot
+                </button>
+                <button class="btn btn-ghost" onclick="logout()" title="Logout">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Stats -->
+            <div class="stats-row" id="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Total</div>
+                    <div class="stat-value" id="stat-total">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Confirmed</div>
+                    <div class="stat-value green" id="stat-confirmed">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Cancelled</div>
+                    <div class="stat-value red" id="stat-cancelled">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Blocked</div>
+                    <div class="stat-value blue" id="stat-blocked">—</div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <span class="toolbar-label">Schedule for</span>
+                    <input type="date" id="schedule-date" class="date-input" onchange="loadSchedule()">
+                    <select class="form-select" id="filter-emp" style="width:auto;padding:8px 32px 8px 12px;" onchange="loadSchedule()">
+                        <option value="">All reps</option>
+                        <option value="EMP001">Alice</option>
+                        <option value="EMP002">Bob</option>
+                        <option value="EMP003">Carol</option>
+                        <option value="EMP004">David</option>
+                        <option value="EMP005">Emma</option>
+                        <option value="EMP006">Frank</option>
+                        <option value="EMP007">Grace</option>
+                        <option value="EMP008">Henry</option>
+                    </select>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="loadSchedule()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div id="loading" class="empty-state" style="display:none;">
+                <div style="width:32px;height:32px;border:2.5px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 12px;"></div>
+                <span>Loading schedule…</span>
+            </div>
+
+            <!-- Booking List -->
+            <div id="booking-list" class="booking-list"></div>
+        </div>
+    </div>
+
+    <!-- Block Slot Modal -->
+    <div class="modal-overlay" id="block-modal">
+        <div class="modal">
+            <h2>Block a Time Slot</h2>
+            <div class="form-group">
+                <label class="form-label">Date</label>
+                <input type="date" id="block-date" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Employee</label>
+                <select id="block-employee" class="form-select">
+                    <option value="ALL">All Staff</option>
+                    <option value="EMP001">Alice</option>
+                    <option value="EMP002">Bob</option>
+                    <option value="EMP003">Carol</option>
+                    <option value="EMP004">David</option>
+                    <option value="EMP005">Emma</option>
+                    <option value="EMP006">Frank</option>
+                    <option value="EMP007">Grace</option>
+                    <option value="EMP008">Henry</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Start Time</label>
+                <input type="time" id="block-start" class="form-input" value="10:00">
+            </div>
+            <div class="form-group">
+                <label class="form-label">End Time</label>
+                <input type="time" id="block-end" class="form-input" value="11:00">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Reason</label>
+                <input type="text" id="block-reason" class="form-input" placeholder="e.g. Lunch break, Team meeting">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="block-submit-btn" onclick="submitBlock()">Block Slot</button>
+                <button class="btn btn-outline" onclick="closeBlockModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════
+        // CONFIGURATION
+        // ═══════════════════════════════════════
+        const API_BASE = 'https://YOUR_N8N_INSTANCE/webhook';
+        const ADMIN_KEY = 'YOUR_ADMIN_KEY'; // Must match n8n workflow 04
+        const ADMIN_PASSWORD = 'YOUR_ADMIN_PASSWORD'; // Login password
+        // ═══════════════════════════════════════
+
+        // ─── Auth ───
+        function login() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === ADMIN_PASSWORD) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('dashboard').style.display = 'block';
+                document.getElementById('login-error').classList.remove('active');
+
+                // Default to first exhibition date
+                const today = new Date();
+                const exStart = new Date('2026-04-13');
+                const exEnd = new Date('2026-04-17');
+                if (today >= exStart && today <= exEnd) {
+                    document.getElementById('schedule-date').valueAsDate = today;
+                } else {
+                    document.getElementById('schedule-date').value = '2026-04-13';
+                }
+                loadSchedule();
+            } else {
+                document.getElementById('login-error').classList.add('active');
+                document.getElementById('admin-pass').value = '';
+                document.getElementById('admin-pass').focus();
+            }
+        }
+
+        function logout() { location.reload(); }
+
+        // ─── Load Schedule (reads from available-slots + existing bookings) ───
+        async function loadSchedule() {
+            const date = document.getElementById('schedule-date').value;
+            const empFilter = document.getElementById('filter-emp').value;
+            const container = document.getElementById('booking-list');
+            const loading = document.getElementById('loading');
+
+            loading.style.display = 'block';
+            container.innerHTML = '';
+            updateStats(0, 0, 0, 0);
+
+            try {
+                // Fetch all slots for the date (this returns bookings info indirectly)
+                const params = new URLSearchParams();
+                if (date) params.append('date', date);
+                if (empFilter) params.append('employee_id', empFilter);
+
+                const slotsRes = await fetch(`${API_BASE}/exhibition/available-slots?${params.toString()}`);
+                const slotsData = await slotsRes.json();
+
+                loading.style.display = 'none';
+
+                // Since we don't have a dedicated admin endpoint, show available slot count
+                // and note that a dedicated admin workflow would be needed for full booking list
+                const totalSlots = slotsData.total_available_slots || 0;
+
+                if (!slotsData.success) {
+                    container.innerHTML = `<div class="empty-state"><span class="empty-title">Error loading data</span><span class="empty-desc">${slotsData.error || 'Unknown error'}</span></div>`;
+                    return;
+                }
+
+                // Show available slots grouped by employee
+                const slotsByDate = slotsData.slots_by_date || {};
+                const dateSlots = slotsByDate[date] || [];
+
+                if (dateSlots.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <div class="empty-title">No available slots</div>
+                            <div class="empty-desc">All slots are either booked or blocked for this date.</div>
+                        </div>`;
+                    updateStats(0, 0, 0, 0);
+                    return;
+                }
+
+                // Group by employee
+                const byEmployee = {};
+                dateSlots.forEach(s => {
+                    if (!byEmployee[s.employee_name]) byEmployee[s.employee_name] = [];
+                    byEmployee[s.employee_name].push(s);
+                });
+
+                let html = '';
+                let totalAvail = 0;
+
+                for (const [empName, slots] of Object.entries(byEmployee)) {
+                    // Only show 30-min slots to avoid duplication
+                    const slots30 = slots.filter(s => s.duration === 30);
+                    totalAvail += slots30.length;
+
+                    slots30.forEach(slot => {
+                        html += `
+                            <div class="booking-row">
+                                <div>
+                                    <div class="row-time">${formatTime(slot.start_time)} – ${formatTime(slot.end_time)}</div>
+                                    <div class="row-duration">30 min</div>
+                                </div>
+                                <div class="row-info">
+                                    <h4>${slot.employee_name}</h4>
+                                    <p>Available for booking</p>
+                                </div>
+                                <span class="badge badge-confirmed">Available</span>
+                                <div class="row-actions">
+                                    <button class="btn btn-outline btn-sm" onclick="blockSpecific('${slot.employee_id}','${slot.date}','${slot.start_time}')">Block</button>
+                                </div>
+                            </div>`;
+                    });
+                }
+
+                container.innerHTML = html;
+                updateStats(totalAvail, totalAvail, 0, 0);
+
+            } catch (err) {
+                loading.style.display = 'none';
+                container.innerHTML = `<div class="empty-state"><span class="empty-title">Connection error</span><span class="empty-desc">${err.message}</span></div>`;
+            }
+        }
+
+        function updateStats(total, confirmed, cancelled, blocked) {
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-confirmed').textContent = confirmed;
+            document.getElementById('stat-cancelled').textContent = cancelled;
+            document.getElementById('stat-blocked').textContent = blocked;
+        }
+
+        function formatTime(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            return `${h % 12 || 12}:${m.toString().padStart(2, '0')} ${ampm}`;
+        }
+
+        // ─── Block Slot ───
+        function openBlockModal() {
+            const date = document.getElementById('schedule-date').value;
+            document.getElementById('block-date').value = date;
+            document.getElementById('block-modal').classList.add('active');
+        }
+
+        function closeBlockModal() {
+            document.getElementById('block-modal').classList.remove('active');
+        }
+
+        function blockSpecific(empId, date, startTime) {
+            document.getElementById('block-date').value = date;
+            document.getElementById('block-employee').value = empId;
+            document.getElementById('block-start').value = startTime;
+            // Calculate end time (+30 min)
+            const [h, m] = startTime.split(':').map(Number);
+            const endMin = m + 30;
+            const endH = h + Math.floor(endMin / 60);
+            const endM = endMin % 60;
+            document.getElementById('block-end').value = `${String(endH).padStart(2,'0')}:${String(endM).padStart(2,'0')}`;
+            document.getElementById('block-reason').value = 'Admin blocked';
+            document.getElementById('block-modal').classList.add('active');
+        }
+
+        async function submitBlock() {
+            const btn = document.getElementById('block-submit-btn');
+            const date = document.getElementById('block-date').value;
+            const employee = document.getElementById('block-employee').value;
+            const startTime = document.getElementById('block-start').value;
+            const endTime = document.getElementById('block-end').value;
+            const reason = document.getElementById('block-reason').value;
+
+            if (!date || !startTime || !endTime || !reason) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            // Extract day number from date (e.g., 2026-04-13 → 13)
+            const dayNum = parseInt(date.split('-')[2]);
+
+            btn.textContent = 'Blocking…';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE}/exhibition/block-slot`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        admin_key: ADMIN_KEY,
+                        employee_id: employee,
+                        date: dayNum,
+                        start_time: startTime,
+                        end_time: endTime,
+                        reason: reason
+                    })
+                });
+
+                const result = await res.json();
+
+                if (result.success) {
+                    closeBlockModal();
+                    loadSchedule();
+                } else {
+                    alert('Error: ' + (result.error || 'Failed to block slot'));
+                }
+            } catch (err) {
+                alert('Network error: ' + err.message);
+            }
+
+            btn.textContent = 'Block Slot';
+            btn.disabled = false;
+        }
+
+        // ─── Close modal on backdrop click ───
+        document.getElementById('block-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeBlockModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeBlockModal();
+        });
+
+        // ─── Focus password on load ───
+        document.getElementById('admin-pass').focus();
+    </script>
+
+    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+</body>
+</html>

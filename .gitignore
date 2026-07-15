@@ -1,0 +1,24 @@
+# OS / editor junk
+Thumbs.db
+*.log
+.DS_Store
+
+# Node / frontend (in case you add tooling)
+node_modules/
+dist/
+build/
+
+# Environment / secrets (DO NOT COMMIT)
+.env
+.env.*
+*.local
+
+# n8n / credentials exports (if any)
+*.credentials.json
+credentials/
+secrets/
+
+# Data exports (keep only templates in git)
+data/
+exports/
+

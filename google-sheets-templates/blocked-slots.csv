@@ -1,0 +1,4 @@
+block_id,employee_id,date,start_time,end_time,reason
+BLK001,ALL,15,15:00,18:00,Event - All Staff Unavailable
+BLK002,EMP001,14,16:00,18:00,Event - Alice Busy
+BLK003,EMP003,14,16:00,18:00,Event - Carol Busy
