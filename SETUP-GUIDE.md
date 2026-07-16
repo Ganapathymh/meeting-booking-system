@@ -2,7 +2,7 @@
 
 ## Overview
 
-This system allows clients to book private meetings with your sales team during the Arrow Pipes & Fittings Exhibition 2026 (April 13-17).
+This system allows clients to book private meetings with your sales team during the Acme Corp & Fittings Exhibition 2026 (April 13-17).
 
 ### Features
 - ✅ Online booking with real-time slot availability
